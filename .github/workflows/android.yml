@@ -49,8 +49,9 @@ jobs:
             -e 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' \
             {} +
 
-          cd "$PROJECT_DIR"
-          gradle assembleDebug
+            cd "$PROJECT_DIR"
+          gradle --version
+          gradle assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
