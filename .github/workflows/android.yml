@@ -29,16 +29,20 @@ jobs:
           mkdir source
           unzip -q *.zip -d source
 
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
       - name: Build APK
         run: |
-          GRADLEW=$(find source -name gradlew -type f | head -n 1)
-          if [ -z "$GRADLEW" ]; then
-            echo "gradlew tidak ditemukan"
+          BUILD_FILE=$(find source -type f \( -name build.gradle -o -name build.gradle.kts \) | head -n 1)
+          if [ -z "$BUILD_FILE" ]; then
+            echo "build.gradle tidak ditemukan"
             exit 1
           fi
-          cd "$(dirname "$GRADLEW")"
-          chmod +x gradlew
-          ./gradlew assembleDebug
+          cd "$(dirname "$BUILD_FILE")"
+          gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
